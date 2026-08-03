@@ -9,7 +9,11 @@ import {
 } from '@org/shop-shared-ui';
 import styles from './product-list.module.css';
 
-export function ProductList() {
+interface ProductListProps {
+  onAddToCart?: (product: Product) => void;
+}
+
+export function ProductList({ onAddToCart }: ProductListProps = {}) {
   const navigate = useNavigate();
 
   // Filter state
@@ -81,15 +85,15 @@ export function ProductList() {
   return (
     <div className={styles['product-list-container']}>
       <header className={styles['page-header']}>
-        <h1>Our Products</h1>
-        <p>Explore our wide selection of high-quality products</p>
+        <h1>Nuestros Productos</h1>
+        <p>Explora nuestra amplia selección de artículos de alta calidad</p>
       </header>
 
       <div className={styles['filters-section']}>
         <div className={styles['search-box']}>
           <input
             type="text"
-            placeholder="Search products..."
+            placeholder="Buscar productos..."
             value={searchTerm}
             onChange={handleSearchChange}
             className={styles['search-input']}
@@ -102,7 +106,7 @@ export function ProductList() {
             onChange={handleCategoryChange}
             className={styles['filter-select']}
           >
-            <option value="">All Categories</option>
+            <option value="">Todas las Categorías</option>
             {categories.map((category) => (
               <option key={category} value={category}>
                 {category}
@@ -116,7 +120,7 @@ export function ProductList() {
               checked={inStockOnly}
               onChange={handleInStockChange}
             />
-            In Stock Only
+            Solo en Stock
           </label>
         </div>
       </div>
@@ -128,10 +132,10 @@ export function ProductList() {
       ) : (
         <>
           <div className={styles['results-info']}>
-            Showing {products.length} of {totalProducts} products
+            Mostrando {products.length} de {totalProducts} productos
           </div>
 
-          <ProductGrid products={products} onProductSelect={handleProductSelect} />
+          <ProductGrid products={products} onProductSelect={handleProductSelect} onAddToCart={onAddToCart} />
 
           {totalPages > 1 && (
             <div className={styles['pagination']}>
@@ -140,17 +144,17 @@ export function ProductList() {
                 disabled={currentPage === 1}
                 onClick={handlePreviousPage}
               >
-                Previous
+                Anterior
               </button>
               <span className={styles['page-info']}>
-                Page {currentPage} of {totalPages}
+                Página {currentPage} de {totalPages}
               </span>
               <button
                 className={styles['btn-secondary']}
                 disabled={currentPage === totalPages}
                 onClick={handleNextPage}
               >
-                Next
+                Siguiente
               </button>
             </div>
           )}

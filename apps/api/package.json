@@ -124,7 +124,9 @@
   },
   "dependencies": {
     "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1",
     "@org/api-products": "*",
     "@org/models": "*"
   }
+
 }

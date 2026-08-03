@@ -1,24 +1,33 @@
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useProduct } from '@org/shop-data';
 import { LoadingSpinner, ErrorMessage } from '@org/shop-shared-ui';
 import styles from './product-detail.module.css';
 
-export function ProductDetail() {
+interface ProductDetailProps {
+  onAddToCart?: (product: any, quantity: number) => void;
+}
+
+export function ProductDetail({ onAddToCart }: ProductDetailProps) {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { product, loading, error } = useProduct(id);
+  const [showToast, setShowToast] = useState(false);
+  const [quantity, setQuantity] = useState(1);
 
   const handleBackClick = () => {
     navigate('/products');
   };
 
   const handleAddToCart = () => {
-    // Placeholder for add to cart functionality
-    alert(`Added ${product?.name} to cart!`);
+    if (product && onAddToCart) {
+      onAddToCart(product, quantity);
+      setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000);
+    }
   };
 
   const handleRetry = () => {
-    // Force re-fetch by navigating to the same URL
     window.location.reload();
   };
 
@@ -40,20 +49,37 @@ export function ProductDetail() {
   }
 
   if (!product) {
-    return <ErrorMessage message="Product not found" onRetry={handleRetry} />;
+    return <ErrorMessage message="Producto no encontrado" onRetry={handleRetry} />;
   }
 
   return (
     <div className={styles['product-detail-container']}>
+      {showToast && (
+        <div className={styles['custom-toast']}>
+          <span className={styles['toast-icon']}>✓</span>
+          <span>Añadido al carrito: {product.name} ({quantity} ud.)</span>
+        </div>
+      )}
+
       <button className={styles['back-button']} onClick={handleBackClick}>
-        ← Back to Products
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth="2.5"
+          stroke="currentColor"
+          style={{ width: '16px', height: '16px', marginRight: '8px', display: 'inline-block', verticalAlign: 'middle' }}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+        </svg>
+        <span>Volver a la tienda</span>
       </button>
 
       <div className={styles['product-detail']}>
         <div className={styles['product-image']}>
           <img src={product.imageUrl} alt={product.name} />
           {!product.inStock && (
-            <div className={styles['out-of-stock-overlay']}>Out of Stock</div>
+            <div className={styles['out-of-stock-overlay']}>Agotado</div>
           )}
         </div>
 
@@ -70,51 +96,65 @@ export function ProductDetail() {
               ))}
             </span>
             <span className={styles['review-count']}>
-              ({product.reviewCount} reviews)
+              ({product.reviewCount} opiniones)
             </span>
           </div>
 
           <div className={styles['product-price']}>
-            ${product.price.toFixed(2)}
+            S/ {product.price.toFixed(2)}
           </div>
 
           <div className={styles['product-availability']}>
             {product.inStock ? (
-              <span className={styles['in-stock']}>✓ In Stock</span>
+              <span className={styles['in-stock']}>✓ En Stock</span>
             ) : (
-              <span className={styles['out-of-stock']}>Out of Stock</span>
+              <span className={styles['out-of-stock']}>Agotado</span>
             )}
           </div>
 
           <div className={styles['product-description']}>
-            <h2>Description</h2>
+            <h2>Descripción</h2>
             <p>{product.description}</p>
           </div>
 
           <div className={styles['product-actions']}>
+            {product.inStock && (
+              <div className={styles['qty-selector']}>
+                <button
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className={styles['qty-btn']}
+                >
+                  -
+                </button>
+                <span className={styles['qty-num']}>{quantity}</span>
+                <button onClick={() => setQuantity((q) => q + 1)} className={styles['qty-btn']}>
+                  +
+                </button>
+              </div>
+            )}
             <button
               className={styles['add-to-cart-btn']}
               onClick={handleAddToCart}
               disabled={!product.inStock}
             >
-              {product.inStock ? 'Add to Cart' : 'Out of Stock'}
+              {product.inStock ? 'Añadir al Carrito' : 'Agotado'}
             </button>
           </div>
 
           <div className={styles['product-details']}>
-            <h3>Product Details</h3>
+            <h3>Detalles del Producto</h3>
             <ul>
               <li>
-                <strong>Product ID:</strong> {product.id}
+                <strong>Código:</strong> {product.id}
               </li>
               <li>
-                <strong>Category:</strong> {product.category}
+                <strong>Categoría:</strong> {product.category}
               </li>
               <li>
-                <strong>Rating:</strong> {product.rating.toFixed(1)} out of 5
+                <strong>Calificación:</strong> {product.rating.toFixed(1)} / 5
               </li>
               <li>
-                <strong>Reviews:</strong> {product.reviewCount} customer reviews
+                <strong>Reseñas:</strong> {product.reviewCount} clientes opinaron
               </li>
             </ul>
           </div>

@@ -5,9 +5,10 @@ import styles from './product-grid.module.css';
 interface ProductGridProps {
   products: Product[];
   onProductSelect: (product: Product) => void;
+  onAddToCart?: (product: Product) => void;
 }
 
-export function ProductGrid({ products, onProductSelect }: ProductGridProps) {
+export function ProductGrid({ products, onProductSelect, onAddToCart }: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className={styles['empty-state']}>
@@ -23,6 +24,7 @@ export function ProductGrid({ products, onProductSelect }: ProductGridProps) {
           key={product.id}
           product={product}
           onProductClick={onProductSelect}
+          onAddToCart={onAddToCart}
         />
       ))}
     </div>

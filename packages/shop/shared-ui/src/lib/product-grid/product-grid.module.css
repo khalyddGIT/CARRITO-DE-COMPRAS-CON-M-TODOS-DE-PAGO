@@ -1,21 +1,25 @@
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
-  padding: 16px 0;
+  gap: 32px;
+  padding: 24px 0;
 }
 
 .empty-state {
   text-align: center;
-  padding: 48px 16px;
-  color: #666;
-  font-size: 1.1rem;
+  padding: 80px 24px;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-outer);
+  backdrop-filter: blur(16px);
 }
 
 @media (max-width: 768px) {
   .product-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
   }
 }
 

@@ -1,4 +1,62 @@
-/* Global styles for the shop application */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700;800;900&family=Syne:wght@800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Vermilion Color Palette System */
+  --vermilion-50:  #fff4ed; /* Fondos suaves, badges, hover ultra suave */
+  --vermilion-100: #ffe5d4; /* Fondos de alerta clara, bordes sutiles */
+  --vermilion-200: #ffc8a8; /* Bordes interactivos (focus, hover en inputs) */
+  --vermilion-300: #ffa170; /* Elementos secundarios deshabilitados / placeholders */
+  --vermilion-400: #ff6f37; /* Hover de botones primarios / elementos activos */
+  --vermilion-500: #ff5722; /* COLOR PRIMARIO: Botones principales, enlaces, toggles, CTA */
+  --vermilion-600: #f02e06; /* Estado Active/Pressed de botones primarios */
+  --vermilion-700: #c71e07; /* Encabezados con énfasis, texto primario en fondos claros */
+  --vermilion-800: #9e1a0e; /* Texto de alerta/error sobre fondos claros */
+  --vermilion-900: #7f190f; /* Fondos oscuros / variantes Dark Mode */
+  --vermilion-950: #450805; /* Texto de máximo contraste en Dark Mode / bordes profundos */
+
+  /* Mapeo estricto a las funciones descritas en el Vermilion Color Palette System */
+  --bg-primary: var(--vermilion-50); /* Fondos suaves (#fff4ed) */
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff; /* Tarjetas en blanco puro destacadas sobre el canvas */
+  --header-bg: var(--vermilion-900); /* Fondos oscuros / variantes Dark Mode (#7f190f) */
+  --header-text: #ffffff;
+  
+  --border-color: var(--vermilion-100); /* Bordes sutiles (#ffe5d4) */
+  --border-subtle: var(--vermilion-50); /* Fondos ultra suaves */
+  --border-hover: var(--vermilion-200); /* Bordes interactivos (focus, hover en inputs #ffc8a8) */
+  
+  --text-primary: #1c1917; /* Texto principal neutro cálido */
+  --text-secondary: #78716c; /* Texto secundario neutro cálido */
+  --text-emphasis: var(--vermilion-700); /* Encabezados con énfasis (#c71e07) */
+  --text-muted: var(--vermilion-300); /* Placeholders / elementos deshabilitados (#ffa170) */
+  
+  --accent-color: var(--vermilion-500); /* COLOR PRIMARIO (#ff5722) */
+  --accent-gradient: linear-gradient(135deg, var(--vermilion-500) 0%, var(--vermilion-400) 100%);
+  --accent-hover: var(--vermilion-400); /* Hover de botones primarios (#ff6f37) */
+  --accent-dark: var(--vermilion-600); /* Estado Active/Pressed (#f02e06) */
+  --accent-glow: rgba(255, 87, 34, 0.25);
+  
+  --dark-cta-bg: var(--vermilion-900); /* Fondos oscuros (#7f190f) */
+  --dark-cta-hover: var(--vermilion-950); /* Texto de máximo contraste / bordes profundos (#450805) */
+  
+  --shadow-sm: 0 2px 8px rgba(127, 25, 15, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(127, 25, 15, 0.08), 0 4px 6px -2px rgba(127, 25, 15, 0.04);
+  --shadow-lg: 0 16px 36px -6px rgba(127, 25, 15, 0.12), 0 8px 16px -4px rgba(127, 25, 15, 0.06);
+  --shadow-vermilion: 0 10px 25px rgba(255, 87, 34, 0.35);
+
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  --radius-outer: 20px;
+  --radius-inner: 14px;
+  --radius-button: 9999px;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
 * {
   margin: 0;
@@ -8,18 +66,97 @@
 
 html, body {
   height: 100%;
-}
-
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #f5f5f5;
-  color: #333;
+  overflow-x: hidden;
+}
+
+/* Custom premium scrollbar en Vermilion */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vermilion-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vermilion-500);
 }
 
 #root {
   height: 100%;
+}
+
+/* Studio Ambient Light Radial Background Glow en tonos Vermilion */
+.bg-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.bg-mesh::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -15%;
+  width: 150%;
+  height: 150%;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(255, 87, 34, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(240, 46, 6, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 50% 10%, var(--vermilion-100) 0%, transparent 60%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Button & Badge Utility Classes usando estrictamente el Vermilion Color Palette System */
+.btn-racing-red {
+  background: var(--vermilion-500); /* COLOR PRIMARIO: Botones principales */
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+  box-shadow: var(--shadow-vermilion);
+  transition: var(--transition-smooth);
+}
+
+.btn-racing-red:hover {
+  background: var(--vermilion-400); /* Hover de botones primarios */
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(255, 87, 34, 0.45);
+}
+
+.btn-racing-red:active {
+  transform: translateY(0);
+  background: var(--vermilion-600); /* Estado Active/Pressed de botones primarios */
+}
+
+.btn-matte-black {
+  background: var(--vermilion-900); /* Fondos oscuros / variantes Dark Mode */
+  color: #ffffff;
+  border: 1px solid var(--vermilion-700);
+  transition: var(--transition-smooth);
+}
+
+.btn-matte-black:hover {
+  background: var(--vermilion-950); /* Bordes profundos / máximo contraste */
+  box-shadow: 0 10px 20px rgba(127, 25, 15, 0.35);
+  border-color: var(--vermilion-400);
+}
+
+.btn-matte-black:active {
+  background: var(--vermilion-600);
 }
